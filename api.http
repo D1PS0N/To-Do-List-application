@@ -1,0 +1,54 @@
+### Variables (VS Code REST Client). After creating a task, paste its id below.
+@baseUrl = http://localhost:3000
+@taskId = 6b1d63cbbb075df66c9dc69d
+
+### 1. CREATE task (expects 201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment",
+  "description": "Build all five endpoints",
+  "dueDate": "2026-12-20T17:00:00.000Z"
+}
+
+### 1b. CREATE with missing title (expects 400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "No title here"
+}
+
+### 2. READ ALL (expects 200)
+GET {{baseUrl}}/api/tasks
+
+### 2b. READ ALL, completed only (expects 200)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 3. READ ONE (expects 200, or 404 if id not found)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 3b. READ ONE, nonexistent id (expects 404)
+GET {{baseUrl}}/api/tasks/64b7f0c2a1b2c3d4e5f60789
+
+### 4. UPDATE with PUT (expects 200)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment (updated)",
+  "description": "All five endpoints done",
+  "isCompleted": false
+}
+
+### 4b. UPDATE with PATCH (expects 200)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 5. DELETE (expects 204)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
